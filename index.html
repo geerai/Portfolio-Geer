@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Geer Ai is a symbolic music ML researcher and performer at UC San Diego, building models that play alongside musicians."
+    />
+    <title>Geer Ai · Music ML Researcher & Performer</title>
+    <link rel="preload" href="assets/music-box-cutout.png?v=2" as="image" />
+    <link rel="stylesheet" href="styles.css?v=18" />
+  </head>
+  <body>
+    <main class="music-box-stage" aria-label="Geer Ai portfolio home">
+      <header class="home-intro">
+        <div class="home-intro__inner">
+          <div class="identity-lockup">
+            <h1 class="display-name">Geer Ai</h1>
+            <p class="chinese-name" lang="zh-Hans" aria-label="艾戈尔">艾戈尔</p>
+          </div>
+
+          <p class="intro-copy">
+            Symbolic music ML researcher and performer at UC San Diego. I aim to
+            shorten the distance between a musical idea and sound, building models
+            that play alongside musicians.
+          </p>
+        </div>
+      </header>
+
+      <figure class="music-box-figure" id="musicBox" aria-label="Interactive music box">
+        <img
+          class="music-box-image"
+          src="assets/music-box-cutout.png?v=2"
+          alt="带有纸带和摇柄的水彩八音盒"
+          width="1386"
+          height="1135"
+        />
+
+        <div
+          class="paper-interaction"
+          id="paperInteraction"
+          aria-label="C 大调 15 音纸带"
+        >
+          <div class="row-scanner" id="rowScanner" aria-hidden="true"></div>
+        </div>
+
+        <button
+          class="play-control"
+          id="playControl"
+          type="button"
+          aria-label="Play Fly Me to the Moon"
+          aria-pressed="false"
+        >
+          <span class="play-control__icon" aria-hidden="true"></span>
+          <span class="play-control__text">Play it now!</span>
+        </button>
+
+        <figcaption class="sr-only">
+          Click the crank to play. The paper holes move in sequence at 55 BPM; click an individual hole to preview its note.
+        </figcaption>
+      </figure>
+
+      <p class="playback-status sr-only" id="playbackStatus" aria-live="polite">
+        Ready to play
+      </p>
+    </main>
+
+    <script src="script.js?v=9"></script>
+  </body>
+</html>
