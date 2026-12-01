@@ -5,7 +5,10 @@ Geer Ai 的个人作品集首页，以互动八音盒作为核心 About Me 体�
 ## 当前效果
 
 - 八音盒已从参考图中抠出并保存为透明 PNG。
-- 首页头部包含中英文姓名、研究身份与个人简介。
+- 首页头部包含装饰衬线姓名、研究身份与个人简介。
+- 左上角提供全屏作品目录，可直达 About、Research、Project、Website 与 Music 板块。
+- Research 细分为 Controllable Piano Generation（Dataset、Training、Evaluation）和 Knowledge Atlas。
+- Project 与 Website 板块已按作品名称建立可继续扩展的内容结构。
 - 主体始终水平居中。
 - 八音盒上方保留三分之一视口高度，供后续内容使用。
 - 布局兼容桌面和移动设备。

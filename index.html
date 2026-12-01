@@ -9,15 +9,86 @@
     />
     <title>Geer Ai · Music ML Researcher & Performer</title>
     <link rel="preload" href="assets/music-box-cutout.png?v=2" as="image" />
-    <link rel="stylesheet" href="styles.css?v=18" />
+    <link rel="stylesheet" href="styles.css?v=20" />
   </head>
   <body>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open portfolio index"
+      aria-controls="siteMenu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <aside class="site-menu" id="siteMenu" aria-hidden="true">
+      <div class="site-menu__meta" aria-hidden="true">
+        <span>INDEX</span>
+        <span>GEER AI / PORTFOLIO</span>
+      </div>
+
+      <nav class="site-menu__nav" aria-label="Portfolio index">
+        <a class="menu-heading" href="#about">
+          <span class="menu-heading__number">01</span>
+          <span>About</span>
+        </a>
+
+        <div class="menu-group">
+          <a class="menu-heading" href="#research">
+            <span class="menu-heading__number">02</span>
+            <span>Research</span>
+          </a>
+          <div class="menu-subnav">
+            <a href="#controllable-piano-generation">Controllable Piano Generation</a>
+            <div class="menu-subnav menu-subnav--nested">
+              <a href="#dataset">Dataset</a>
+              <a href="#training">Training</a>
+              <a href="#evaluation">Evaluation</a>
+            </div>
+            <a href="#knowledge-atlas">Knowledge Atlas</a>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <a class="menu-heading" href="#projects">
+            <span class="menu-heading__number">03</span>
+            <span>Project</span>
+          </a>
+          <div class="menu-subnav">
+            <a href="#bach-harmonization">Four-Part Bach Chorale Harmonization</a>
+            <a href="#musicboxed">MusicBoxed</a>
+            <a href="#clothing-fit">Clothing Fit Prediction</a>
+            <a href="#math-racing">Math Racing Game</a>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <a class="menu-heading" href="#websites">
+            <span class="menu-heading__number">04</span>
+            <span>Website</span>
+          </a>
+          <div class="menu-subnav">
+            <a href="#parable-polygons">Parable of the Polygons</a>
+            <a href="#socal-surf-watch">SoCal Surf Watch</a>
+          </div>
+        </div>
+
+        <a class="menu-heading" href="#music">
+          <span class="menu-heading__number">05</span>
+          <span>Music</span>
+        </a>
+      </nav>
+    </aside>
+
     <main class="music-box-stage" aria-label="Geer Ai portfolio home">
-      <header class="home-intro">
+      <header class="home-intro" id="about">
         <div class="home-intro__inner">
           <div class="identity-lockup">
             <h1 class="display-name">Geer Ai</h1>
-            <p class="chinese-name" lang="zh-Hans" aria-label="艾戈尔">艾戈尔</p>
           </div>
 
           <p class="intro-copy">
@@ -28,44 +99,122 @@
         </div>
       </header>
 
-      <figure class="music-box-figure" id="musicBox" aria-label="Interactive music box">
-        <img
-          class="music-box-image"
-          src="assets/music-box-cutout.png?v=2"
-          alt="带有纸带和摇柄的水彩八音盒"
-          width="1386"
-          height="1135"
-        />
+      <section class="music-box-section" aria-label="Interactive music box section">
+        <figure class="music-box-figure" id="musicBox" aria-label="Interactive music box">
+          <img
+            class="music-box-image"
+            src="assets/music-box-cutout.png?v=2"
+            alt="带有纸带和摇柄的水彩八音盒"
+            width="1386"
+            height="1135"
+          />
 
-        <div
-          class="paper-interaction"
-          id="paperInteraction"
-          aria-label="C 大调 15 音纸带"
-        >
-          <div class="row-scanner" id="rowScanner" aria-hidden="true"></div>
+          <div
+            class="paper-interaction"
+            id="paperInteraction"
+            aria-label="C 大调 15 音纸带"
+          >
+            <div class="row-scanner" id="rowScanner" aria-hidden="true"></div>
+          </div>
+
+          <button
+            class="play-control"
+            id="playControl"
+            type="button"
+            aria-label="Play Fly Me to the Moon"
+            aria-pressed="false"
+          >
+            <span class="play-control__icon" aria-hidden="true"></span>
+            <span class="play-control__text">Play it now!</span>
+          </button>
+
+          <figcaption class="sr-only">
+            Click the crank to play. The paper holes move in sequence at 55 BPM; click an individual hole to preview its note.
+          </figcaption>
+        </figure>
+
+        <p class="playback-status sr-only" id="playbackStatus" aria-live="polite">
+          Ready to play
+        </p>
+      </section>
+
+      <section class="portfolio-section" id="research" aria-labelledby="researchTitle">
+        <header class="portfolio-section__header">
+          <p class="section-number">02</p>
+          <h2 id="researchTitle">Research</h2>
+        </header>
+
+        <div class="portfolio-list">
+          <article class="portfolio-entry portfolio-entry--featured" id="controllable-piano-generation">
+            <p class="entry-type">Research system</p>
+            <h3>Controllable Piano Generation</h3>
+            <div class="entry-steps" aria-label="Controllable Piano Generation sections">
+              <a id="dataset" href="#dataset">Dataset</a>
+              <a id="training" href="#training">Training</a>
+              <a id="evaluation" href="#evaluation">Evaluation</a>
+            </div>
+          </article>
+
+          <article class="portfolio-entry" id="knowledge-atlas">
+            <p class="entry-type">Research project</p>
+            <h3>Knowledge Atlas</h3>
+          </article>
         </div>
+      </section>
 
-        <button
-          class="play-control"
-          id="playControl"
-          type="button"
-          aria-label="Play Fly Me to the Moon"
-          aria-pressed="false"
-        >
-          <span class="play-control__icon" aria-hidden="true"></span>
-          <span class="play-control__text">Play it now!</span>
-        </button>
+      <section class="portfolio-section" id="projects" aria-labelledby="projectsTitle">
+        <header class="portfolio-section__header">
+          <p class="section-number">03</p>
+          <h2 id="projectsTitle">Project</h2>
+        </header>
 
-        <figcaption class="sr-only">
-          Click the crank to play. The paper holes move in sequence at 55 BPM; click an individual hole to preview its note.
-        </figcaption>
-      </figure>
+        <div class="portfolio-list portfolio-list--rows">
+          <article class="portfolio-entry" id="bach-harmonization">
+            <p class="entry-index">01</p>
+            <h3>Four-Part Bach Chorale Harmonization</h3>
+          </article>
+          <article class="portfolio-entry" id="musicboxed">
+            <p class="entry-index">02</p>
+            <h3>MusicBoxed</h3>
+          </article>
+          <article class="portfolio-entry" id="clothing-fit">
+            <p class="entry-index">03</p>
+            <h3>Clothing Fit Prediction</h3>
+          </article>
+          <article class="portfolio-entry" id="math-racing">
+            <p class="entry-index">04</p>
+            <h3>Math Racing Game</h3>
+          </article>
+        </div>
+      </section>
 
-      <p class="playback-status sr-only" id="playbackStatus" aria-live="polite">
-        Ready to play
-      </p>
+      <section class="portfolio-section" id="websites" aria-labelledby="websitesTitle">
+        <header class="portfolio-section__header">
+          <p class="section-number">04</p>
+          <h2 id="websitesTitle">Website</h2>
+        </header>
+
+        <div class="portfolio-list portfolio-list--rows">
+          <article class="portfolio-entry" id="parable-polygons">
+            <p class="entry-index">01</p>
+            <h3>Parable of the Polygons</h3>
+          </article>
+          <article class="portfolio-entry" id="socal-surf-watch">
+            <p class="entry-index">02</p>
+            <h3>SoCal Surf Watch</h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="portfolio-section portfolio-section--music" id="music" aria-labelledby="musicTitle">
+        <header class="portfolio-section__header">
+          <p class="section-number">05</p>
+          <h2 id="musicTitle">Music</h2>
+        </header>
+        <p class="music-note">Performance · composition · sound</p>
+      </section>
     </main>
 
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
   </body>
 </html>
