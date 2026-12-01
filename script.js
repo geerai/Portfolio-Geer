@@ -33,7 +33,9 @@ const playbackStatus = document.querySelector("#playbackStatus");
 const menuToggle = document.querySelector("#menuToggle");
 const siteMenu = document.querySelector("#siteMenu");
 const menuLinks = [...siteMenu.querySelectorAll('a[href^="#"]')];
+const menuGroups = [...siteMenu.querySelectorAll(".menu-group")];
 const pageMain = document.querySelector("main");
+const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 musicBox.style.setProperty("--playback-duration", `${TOTAL_ROWS * SECONDS_PER_ROW}s`);
 
@@ -238,14 +240,53 @@ function setMenuOpen(open) {
   } else if (siteMenu.contains(document.activeElement)) {
     menuToggle.focus({ preventScroll: true });
   }
+
+  if (!open) {
+    menuGroups.forEach((group) => setMenuGroupExpanded(group, false));
+  }
+}
+
+function setMenuGroupExpanded(group, expanded) {
+  group.classList.toggle("is-expanded", expanded);
+  group.querySelector(":scope > .menu-heading").setAttribute("aria-expanded", String(expanded));
 }
 
 menuToggle.addEventListener("click", () => {
   setMenuOpen(!document.body.classList.contains("menu-open"));
 });
 
+menuGroups.forEach((group) => {
+  const heading = group.querySelector(":scope > .menu-heading");
+
+  group.addEventListener("pointerenter", () => {
+    if (hoverPointer.matches) setMenuGroupExpanded(group, true);
+  });
+
+  group.addEventListener("pointerleave", () => {
+    if (hoverPointer.matches && !group.contains(document.activeElement)) {
+      setMenuGroupExpanded(group, false);
+    }
+  });
+
+  group.addEventListener("focusin", () => setMenuGroupExpanded(group, true));
+  group.addEventListener("focusout", (event) => {
+    if (!group.contains(event.relatedTarget) && !group.matches(":hover")) {
+      setMenuGroupExpanded(group, false);
+    }
+  });
+
+  heading.addEventListener("click", (event) => {
+    if (!hoverPointer.matches && !group.classList.contains("is-expanded")) {
+      event.preventDefault();
+      menuGroups.forEach((otherGroup) => setMenuGroupExpanded(otherGroup, otherGroup === group));
+    }
+  });
+});
+
 menuLinks.forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+  link.addEventListener("click", (event) => {
+    if (!event.defaultPrevented) setMenuOpen(false);
+  });
 });
 
 document.addEventListener("keydown", (event) => {
