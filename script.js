@@ -30,12 +30,6 @@ const musicBox = document.querySelector("#musicBox");
 const playControl = document.querySelector("#playControl");
 const playControlText = playControl.querySelector(".play-control__text");
 const playbackStatus = document.querySelector("#playbackStatus");
-const menuToggle = document.querySelector("#menuToggle");
-const siteMenu = document.querySelector("#siteMenu");
-const menuLinks = [...siteMenu.querySelectorAll('a[href^="#"]')];
-const menuGroups = [...siteMenu.querySelectorAll(".menu-group")];
-const pageMain = document.querySelector("main");
-const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 musicBox.style.setProperty("--playback-duration", `${TOTAL_ROWS * SECONDS_PER_ROW}s`);
 
@@ -226,71 +220,4 @@ playControl.addEventListener("click", () => {
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && isPlaying) stopPlayback({ announce: false });
-});
-
-function setMenuOpen(open) {
-  document.body.classList.toggle("menu-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close portfolio index" : "Open portfolio index");
-  siteMenu.setAttribute("aria-hidden", String(!open));
-  pageMain.toggleAttribute("inert", open);
-
-  if (open) {
-    menuLinks[0].focus({ preventScroll: true });
-  } else if (siteMenu.contains(document.activeElement)) {
-    menuToggle.focus({ preventScroll: true });
-  }
-
-  if (!open) {
-    menuGroups.forEach((group) => setMenuGroupExpanded(group, false));
-  }
-}
-
-function setMenuGroupExpanded(group, expanded) {
-  group.classList.toggle("is-expanded", expanded);
-  group.querySelector(":scope > .menu-heading").setAttribute("aria-expanded", String(expanded));
-}
-
-menuToggle.addEventListener("click", () => {
-  setMenuOpen(!document.body.classList.contains("menu-open"));
-});
-
-menuGroups.forEach((group) => {
-  const heading = group.querySelector(":scope > .menu-heading");
-
-  group.addEventListener("pointerenter", () => {
-    if (hoverPointer.matches) setMenuGroupExpanded(group, true);
-  });
-
-  group.addEventListener("pointerleave", () => {
-    if (hoverPointer.matches && !group.contains(document.activeElement)) {
-      setMenuGroupExpanded(group, false);
-    }
-  });
-
-  group.addEventListener("focusin", () => setMenuGroupExpanded(group, true));
-  group.addEventListener("focusout", (event) => {
-    if (!group.contains(event.relatedTarget) && !group.matches(":hover")) {
-      setMenuGroupExpanded(group, false);
-    }
-  });
-
-  heading.addEventListener("click", (event) => {
-    if (!hoverPointer.matches && !group.classList.contains("is-expanded")) {
-      event.preventDefault();
-      menuGroups.forEach((otherGroup) => setMenuGroupExpanded(otherGroup, otherGroup === group));
-    }
-  });
-});
-
-menuLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (!event.defaultPrevented) setMenuOpen(false);
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
-    setMenuOpen(false);
-  }
 });

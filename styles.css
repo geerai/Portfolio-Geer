@@ -145,6 +145,30 @@ body.menu-open .site-menu {
   letter-spacing: 0.18em;
 }
 
+.site-menu__meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-menu__meta a:hover,
+.site-menu__meta a:focus-visible,
+.site-menu a[aria-current="page"] {
+  color: #8a4936;
+}
+
+.site-menu__meta a:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 4px;
+}
+
+.blank-page-body {
+  min-height: 100svh;
+}
+
+.blank-page {
+  min-height: 100svh;
+}
+
 .site-menu__nav {
   width: min(100%, 560px);
   padding-top: 34px;

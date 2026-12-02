@@ -1,14 +1,15 @@
 # Portfolio-Geer · 八音盒
 
-Geer Ai 的个人作品集首页，以互动八音盒作为核心 About Me 体验。
+Geer Ai 的多页面个人作品集，互动八音盒作为独立首页体验。
 
 ## 当前效果
 
 - 八音盒已从参考图中抠出并保存为透明 PNG。
 - 首页头部包含装饰衬线姓名、研究身份与个人简介。
 - 左上角提供全屏作品目录；二、三级项目默认收起，悬停、键盘聚焦或触屏点击主标题时展开。
-- Research 细分为 Controllable Piano Generation（Dataset、Training、Evaluation）和 Knowledge Atlas。
-- Project 与 Website 板块已按作品名称建立可继续扩展的内容结构。
+- About、Research、Project、Website、Music 与所有子项目均使用独立 HTML 页面。
+- Research 细分为 Controllable Piano Generation（Dataset、Training、Evaluation）和 Knowledge Atlas，各自拥有独立空白页面。
+- Project 与 Website 的每个作品也拥有独立空白页面，等待后续填充内容。
 - 主体始终水平居中。
 - 八音盒上方保留三分之一视口高度，供后续内容使用。
 - 布局兼容桌面和移动设备。
