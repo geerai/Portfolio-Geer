@@ -45,6 +45,7 @@ const NAVIGATION_HTML = `
           <a href="musicboxed.html">MusicBoxed</a>
           <a href="clothing-fit-prediction.html">Clothing Fit Prediction</a>
           <a href="math-racing-game.html">Math Racing Game</a>
+          <a href="spam-signals.html">Spam Signals</a>
         </div>
       </div>
 
