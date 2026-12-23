@@ -5,69 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Geer Ai is a symbolic music ML researcher and performer at UC San Diego, building models that play alongside musicians."
+      content="Geer Ai is a music technology researcher, musician, and Mathematics–Computer Science student at UC San Diego."
     />
-    <title>Geer Ai · Music ML Researcher & Performer</title>
-    <link rel="preload" href="assets/music-box-cutout.png?v=2" as="image" />
-    <link rel="stylesheet" href="styles.css?v=22" />
+    <title>Geer Ai · Music ML Researcher &amp; Performer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="assets/water.jpg" as="image" />
+    <link rel="stylesheet" href="home.css?v=1" />
   </head>
   <body>
-    <main class="music-box-stage" aria-label="Geer Ai portfolio home">
-      <header class="home-intro" id="home">
-        <div class="home-intro__inner">
-          <div class="identity-lockup">
-            <h1 class="display-name">Geer Ai</h1>
+    <div class="ocean-frame">
+      <div class="record-sleeve" id="top">
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="home-header">
+          <nav aria-label="Portfolio index">
+            <a href="about.html">About Me</a>
+            <a href="research.html">Work</a>
+            <a href="music.html">Music</a>
+            <a href="projects.html">Selected Projects</a>
+          </nav>
+        </header>
+
+        <main id="main" class="cover">
+          <h1>GEER AI</h1>
+
+          <div class="cover-stage">
+            <section class="cover-intro" aria-label="Introduction">
+              <p class="intro-copy">
+                <strong class="intro-lead">
+                  Symbolic music ML researcher and performer at UC San Diego.
+                </strong>
+                <span class="intro-detail">
+                  I aim to shorten the distance between a musical idea and sound,
+                  building models that play alongside musicians.
+                </span>
+              </p>
+            </section>
+
+            <button
+              class="record-control"
+              id="recordControl"
+              type="button"
+              aria-label="Spin the record"
+              aria-pressed="false"
+            >
+              <span class="vinyl" aria-hidden="true">
+                <span class="record-label">
+                  <img src="assets/band-label.jpg" alt="" />
+                  <span class="label-name">艾戈尔</span>
+                  <span class="spindle"></span>
+                  <span class="label-side">SIDE A · 01</span>
+                </span>
+              </span>
+              <span class="record-hint">
+                <span class="record-hint__icon" aria-hidden="true"></span>
+                <span id="recordHint">Play record</span>
+              </span>
+            </button>
+
+            <nav class="cover-links" aria-label="Quick links">
+              <a class="cover-link cover-link--primary" href="research.html">
+                <span class="round-play" aria-hidden="true"></span>
+                <strong>Explore Work</strong>
+              </a>
+              <a class="cover-link" href="about.html#contact">
+                <span class="cover-link__number">02</span>
+                <span>Contact Me</span>
+              </a>
+              <a class="cover-link" href="about.html#cv">
+                <span class="cover-link__number">03</span>
+                <span>CV</span>
+              </a>
+            </nav>
           </div>
+        </main>
+      </div>
+    </div>
 
-          <p class="intro-copy">
-            Symbolic music ML researcher and performer at UC San Diego. I aim to
-            shorten the distance between a musical idea and sound, building models
-            that play alongside musicians.
-          </p>
-        </div>
-      </header>
-
-      <section class="music-box-section" aria-label="Interactive music box section">
-        <figure class="music-box-figure" id="musicBox" aria-label="Interactive music box">
-          <img
-            class="music-box-image"
-            src="assets/music-box-cutout.png?v=2"
-            alt="Watercolor music box with a paper strip and crank"
-            width="1386"
-            height="1135"
-          />
-
-          <div
-            class="paper-interaction"
-            id="paperInteraction"
-            aria-label="C major 15-note paper strip"
-          >
-            <div class="row-scanner" id="rowScanner" aria-hidden="true"></div>
-          </div>
-
-          <button
-            class="play-control"
-            id="playControl"
-            type="button"
-            aria-label="Play Fly Me to the Moon"
-            aria-pressed="false"
-          >
-            <span class="play-control__icon" aria-hidden="true"></span>
-            <span class="play-control__text">Play it now!</span>
-          </button>
-
-          <figcaption class="sr-only">
-            Click the crank to play. The paper holes move in sequence at 55 BPM; click an individual hole to preview its note.
-          </figcaption>
-        </figure>
-
-        <p class="playback-status sr-only" id="playbackStatus" aria-live="polite">
-          Ready to play
-        </p>
-      </section>
-    </main>
-
-    <script src="navigation.js?v=2"></script>
-    <script src="script.js?v=12"></script>
+    <!--
+      LEGACY MUSIC-BOX HOME IS DISABLED, NOT DELETED.
+      Restore it by renaming legacy-music-box.html to index.html and re-enabling
+      script.js. The original markup, interactive audio code, and artwork remain
+      in legacy-music-box.html, script.js, and assets/music-box-cutout.png.
+    -->
+    <script src="home.js?v=1"></script>
   </body>
 </html>

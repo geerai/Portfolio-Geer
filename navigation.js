@@ -18,12 +18,12 @@ const NAVIGATION_HTML = `
 
     <nav class="site-menu__nav" aria-label="Portfolio index">
       <a class="menu-heading" href="about.html">
-        <span class="menu-heading__number">01</span><span>About</span>
+        <span class="menu-heading__number">01</span><span>About Me</span>
       </a>
 
       <div class="menu-group">
         <a class="menu-heading" href="research.html" aria-expanded="false">
-          <span class="menu-heading__number">02</span><span>Research</span>
+          <span class="menu-heading__number">02</span><span>Work</span>
         </a>
         <div class="menu-subnav">
           <a href="controllable-piano-generation.html">Controllable Piano Generation</a>
@@ -32,36 +32,31 @@ const NAVIGATION_HTML = `
             <a href="training.html">Training</a>
             <a href="evaluation.html">Evaluation</a>
           </div>
-          <a href="knowledge-atlas.html">Knowledge Atlas</a>
-        </div>
-      </div>
-
-      <div class="menu-group">
-        <a class="menu-heading" href="projects.html" aria-expanded="false">
-          <span class="menu-heading__number">03</span><span>Project</span>
-        </a>
-        <div class="menu-subnav">
-          <a href="four-part-bach-chorale-harmonization.html">Four-Part Bach Chorale Harmonization</a>
           <a href="musicboxed.html">MusicBoxed</a>
-          <a href="clothing-fit-prediction.html">Clothing Fit Prediction</a>
-          <a href="math-racing-game.html">Math Racing Game</a>
-          <a href="spam-signals.html">Spam Signals</a>
-        </div>
-      </div>
-
-      <div class="menu-group">
-        <a class="menu-heading" href="websites.html" aria-expanded="false">
-          <span class="menu-heading__number">04</span><span>Website</span>
-        </a>
-        <div class="menu-subnav">
-          <a href="parable-of-the-polygons.html">Parable of the Polygons</a>
-          <a href="socal-surf-watch.html">SoCal Surf Watch</a>
+          <a href="four-part-bach-chorale-harmonization.html">Four-Part Bach Chorale Harmonization</a>
         </div>
       </div>
 
       <a class="menu-heading" href="music.html">
-        <span class="menu-heading__number">05</span><span>Music</span>
+        <span class="menu-heading__number">03</span><span>Music</span>
       </a>
+
+      <div class="menu-group">
+        <a class="menu-heading" href="projects.html" aria-expanded="false">
+          <span class="menu-heading__number">04</span><span>Selected Projects</span>
+        </a>
+        <div class="menu-subnav">
+          <a href="knowledge-atlas.html">Knowledge Atlas</a>
+          <span class="menu-subnav__label">Other Projects</span>
+          <div class="menu-subnav menu-subnav--nested">
+            <a href="clothing-fit-prediction.html">Clothing Fit Prediction</a>
+            <a href="math-racing-game.html">Math Racing Game</a>
+            <a href="spam-signals.html">Spam Signals</a>
+            <a href="parable-of-the-polygons.html">Parable of the Polygons</a>
+            <a href="socal-surf-watch.html">SoCal Surf Watch</a>
+          </div>
+        </div>
+      </div>
     </nav>
   </aside>
 `;

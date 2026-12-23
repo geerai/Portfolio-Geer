@@ -267,6 +267,15 @@ body.menu-open .site-menu {
   font-size: 13px;
 }
 
+.menu-subnav__label {
+  width: fit-content;
+  margin-top: 4px;
+  color: rgb(23 20 18 / 44%);
+  font: 500 10px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .music-box-stage {
   position: relative;
   display: flex;
