@@ -280,7 +280,7 @@ button {
   animation-play-state: running;
 }
 
-.record-hint {
+.record-hint:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -385,7 +385,7 @@ button {
 
   .cover-intro {
     position: absolute;
-    top: calc(57% + 43% / 3);
+    top: 68%;
     left: 4%;
     width: 46.5%;
   }
@@ -477,7 +477,7 @@ button {
   }
 
   .cover-intro {
-    margin-top: 74cqw;
+    margin-top: 70cqw;
   }
 
   .intro-lead {

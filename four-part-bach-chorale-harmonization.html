@@ -1,3 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Four-Part Bach Chorale Harmonization · Geer Ai</title><link rel="stylesheet" href="styles.css?v=23" /></head>
-<body class="blank-page-body"><main class="blank-page" aria-label="Four-Part Bach Chorale Harmonization page"></main><script src="navigation.js?v=3"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bach Harmonization · Geer Ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="assets/water.jpg" as="image" />
+    <link rel="stylesheet" href="home.css?v=4" />
+    <link rel="stylesheet" href="work.css?v=7" />
+  </head>
+  <body>
+    <div class="ocean-frame">
+      <div class="record-sleeve">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="home-header">
+          <nav aria-label="Portfolio index">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="research.html">Work</a>
+            <a href="music.html">Music</a>
+            <a href="projects.html" hidden>Selected Projects</a>
+          </nav>
+        </header>
+
+        <main id="main" class="work-detail bach-study">
+          <header>
+            <span class="work-meta">02</span>
+            <h1>Bach Harmonization</h1>
+            <p>
+              I trained two models on 368 Bach chorales from music21 for my Machine Learning for Music final project.
+              One writes a soprano melody from scratch. The other adds three voices to any given melody.
+            </p>
+            <p>I encoded all four voices on an eighth-note grid with 48 shared tokens for pitches and rests.</p>
+          </header>
+
+          <section>
+            <h2>Task 1 — Generate a soprano melody</h2>
+            <p>
+              I trained a two-layer LSTM to predict the next note or rest. To generate a melody, I sampled
+              from the top k predictions at each step and fed each choice back into the model.
+            </p>
+            <figure>
+              <a href="assets/task1-generated-soprano.png" aria-label="Open the soprano piano roll at full size">
+                <img src="assets/task1-generated-soprano.png" width="2779" height="777"
+                  alt="Piano roll of the generated soprano melody, with time running from left to right." />
+              </a>
+              <figcaption>Listen to the generated soprano</figcaption>
+              <audio controls preload="metadata" src="assets/Task1.wav" aria-label="Task 1: Generated soprano melody">
+                <a href="assets/Task1.wav">Download the soprano recording</a>
+              </audio>
+            </figure>
+            <figure>
+              <a href="assets/task1-evaluation.png" aria-label="Open the melody evaluation at full size">
+                <img src="assets/task1-evaluation.png" width="3180" height="793"
+                  alt="Test perplexity, pitch-class distribution, and repetition rates for four- and eight-note patterns." />
+              </a>
+              <figcaption>
+                Test perplexity fell from <strong>13.05</strong> for a unigram baseline to <strong>2.94</strong> for the LSTM.
+                The generated melodies used the pitch A roughly twice as often as Bach’s did.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2>Task 2 — Harmonize a given melody</h2>
+            <p>
+              A bidirectional LSTM used the soprano melody and beat position to predict alto, tenor, and bass together.
+              The blue melody stays the same in both plots. Compare Bach’s lower voices above with the model’s below.
+            </p>
+            <figure>
+              <a href="assets/task2-reference-vs-generated.png" aria-label="Open the harmonization comparison at full size">
+                <img src="assets/task2-reference-vs-generated.png" width="2780" height="1377"
+                  alt="Bach’s harmonization above and the model’s below. Both share the blue soprano line, but the model holds the lower voices for longer." />
+              </a>
+              <figcaption>Listen to the model’s four-part harmonization</figcaption>
+              <audio controls preload="metadata" src="assets/Task2.wav" aria-label="Task 2: Four-part harmonization">
+                <a href="assets/Task2.wav">Download the four-part recording</a>
+              </audio>
+            </figure>
+            <figure>
+              <a href="assets/task2-evaluation.png" aria-label="Open the harmonization evaluation at full size">
+                <img src="assets/task2-evaluation.png" width="2580" height="793"
+                  alt="Accuracy rose from 28.9% to 40.8% for alto, 29.1% to 37.4% for tenor, and 22.3% to 30.3% for bass." />
+              </a>
+              <figcaption>
+                The model beat the majority-vote baseline in all three voices. In this example, voices crossed
+                in <strong>0.6%</strong> of frames, compared with 3.1% in Bach’s setting.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2>What I learned</h2>
+            <p>
+              I fed the generated soprano into the harmonizer and listened to the four parts with FluidSynth.
+              The lower voices moved less than Bach’s. My grid encoded held notes and repeated notes identically.
+            </p>
+            <p>
+              Frame-by-frame accuracy also penalized valid harmonies that differed from Bach’s.
+              These limits led me to explore event-based tokens and more
+              <a href="controllable-piano-generation.html">controllable accompaniment</a>.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,3 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Controllable Piano Generation · Geer Ai</title><link rel="stylesheet" href="styles.css?v=23" /></head>
-<body class="blank-page-body"><main class="blank-page" aria-label="Controllable Piano Generation page"></main><script src="navigation.js?v=3"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symbolic Generation · Geer Ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="assets/water.jpg" as="image" />
+    <link rel="stylesheet" href="home.css?v=3" />
+    <link rel="stylesheet" href="work.css?v=6" />
+  </head>
+  <body>
+    <div class="ocean-frame">
+      <div class="record-sleeve">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="home-header">
+          <nav aria-label="Portfolio index">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="research.html">Work</a>
+            <a href="music.html">Music</a>
+            <a href="projects.html" hidden>Selected Projects</a>
+          </nav>
+        </header>
+
+        <main id="main" class="work-detail">
+          <header>
+            <span class="work-meta">01</span>
+            <h1>Symbolic Generation</h1>
+            <p>If you write a melody, can a model arrange a full four-piece band around it in different styles?</p>
+            <p>To find out, I started training a Qwen-based model to turn a lead melody into a full arrangement.</p>
+          </header>
+
+          <section>
+            <h2>1. Dataset</h2>
+            <p>
+              I started with over 100 five-track MIDI files (melody, piano, guitar, bass, and drums) from
+              <a href="https://gclef-cmu.org/multtipop/">MulTTiPop</a> and
+              <a href="https://geerai.github.io/Track-Atlas-Demo-Page/#dataset">Jazz MIDI</a>.
+              With so little data, the model was unstable—producing grammar errors and repeating notes endlessly until hitting the token limit.
+            </p>
+            <a class="work-demo" href="https://geerai.github.io/Track-Atlas-Demo-Page/">
+              <span aria-hidden="true">→</span> Listen to the MIDI
+            </a>
+            <p>
+              To build a more reliable baseline, I stepped back to a single instrument: melody-to-piano accompaniment.
+              I combined <a href="https://github.com/music-x-lab/POP909-Dataset">POP909</a>
+              with <a href="https://github.com/AndyWeasley2004/POP909-CL-Dataset">POP909-CL</a>.
+              After keeping only the melody and piano tracks, I matched both sources by song ID and aligned their timing to create 909 paired training examples conditioned on key and chords.
+            </p>
+          </section>
+
+          <section>
+            <h2>2. Training</h2>
+            <p>
+              <strong>Tokenization.</strong> Built on REMI+, each piece is split into a <em>condition</em> part (key, chords, and melody)
+              and an <em>arrangement</em> part (piano). I normalized timing across all MIDI files and organized events bar by bar,
+              recording melody and piano notes in order.
+            </p>
+            <p>
+              <strong>Method.</strong> I adapted a Qwen3-style model to this MIDI vocabulary so it generates piano accompaniment
+              from key, chords, and melody, and trained a melody-only model as a baseline for comparison.
+            </p>
+            <a class="work-demo" href="https://geerai.github.io/Demo-Page/">
+              <span aria-hidden="true">→</span> Listen to the Demo
+            </a>
+          </section>
+
+          <section>
+            <h2>3. Evaluation</h2>
+            <p>Conditioning on key and chords made the accompaniment far more coherent and musically aligned than the melody-only baseline.</p>
+            <p>
+              To measure quality beyond listening, I built an evaluation suite with <strong>13 metrics across four areas</strong>—Validity,
+              Harmony, Rhythm, and Structure—tested across 100 samples.
+            </p>
+            <a class="work-demo" href="https://geerai.github.io/Piano_Accompaniment_Evaluation/">
+              <span aria-hidden="true">→</span> See the Evaluation
+            </a>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

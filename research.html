@@ -1,3 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Work · Geer Ai</title><link rel="stylesheet" href="styles.css?v=23" /></head>
-<body class="blank-page-body"><main class="blank-page" aria-label="Work page"></main><script src="navigation.js?v=3"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work · Geer Ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="assets/water.jpg" as="image" />
+    <link rel="stylesheet" href="home.css?v=3" />
+    <link rel="stylesheet" href="work.css?v=8" />
+  </head>
+  <body>
+    <div class="ocean-frame">
+      <div class="record-sleeve">
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="home-header">
+          <nav aria-label="Portfolio index">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="music.html">Music</a>
+            <a href="projects.html" hidden>Selected Projects</a>
+          </nav>
+        </header>
+
+        <main id="main" class="work-cover">
+          <h1>WORK</h1>
+          <a class="work-card" href="controllable-piano-generation.html">
+            <span class="work-meta">01</span>
+            <h2>Symbolic Generation</h2>
+            <p>A controllable symbolic music model fine-tuned from a Qwen3-style decoder to generate conditioned piano accompaniments.</p>
+          </a>
+          <a class="work-card" href="four-part-bach-chorale-harmonization.html">
+            <span class="work-meta">02</span>
+            <h2>Bach Harmonization</h2>
+            <p>Trained on Bach’s chorales, this model turns a single melody into playable four-part harmony.</p>
+          </a>
+          <a class="work-card" href="musicboxed.html" hidden>
+            <span class="work-meta">03 / 2026</span>
+            <h2>MusicBoxed</h2>
+            <p>A music recommendation platform where listeners rate tracks and discover personalized suggestions tailored to their taste.</p>
+          </a>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

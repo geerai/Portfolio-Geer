@@ -32,7 +32,7 @@ const NAVIGATION_HTML = `
             <a href="training.html">Training</a>
             <a href="evaluation.html">Evaluation</a>
           </div>
-          <a href="musicboxed.html">MusicBoxed</a>
+          <a href="musicboxed.html" hidden>MusicBoxed</a>
           <a href="four-part-bach-chorale-harmonization.html">Four-Part Bach Chorale Harmonization</a>
         </div>
       </div>
@@ -41,7 +41,7 @@ const NAVIGATION_HTML = `
         <span class="menu-heading__number">03</span><span>Music</span>
       </a>
 
-      <div class="menu-group">
+      <div class="menu-group" hidden>
         <a class="menu-heading" href="projects.html" aria-expanded="false">
           <span class="menu-heading__number">04</span><span>Selected Projects</span>
         </a>
