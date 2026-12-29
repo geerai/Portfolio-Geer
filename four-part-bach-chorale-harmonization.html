@@ -11,8 +11,8 @@
       rel="stylesheet"
     />
     <link rel="preload" href="assets/water.jpg" as="image" />
-    <link rel="stylesheet" href="home.css?v=4" />
-    <link rel="stylesheet" href="work.css?v=7" />
+    <link rel="stylesheet" href="home.css?v=5" />
+    <link rel="stylesheet" href="work.css?v=9" />
   </head>
   <body>
     <div class="ocean-frame">
@@ -22,7 +22,7 @@
           <nav aria-label="Portfolio index">
             <a href="index.html">Home</a>
             <a href="about.html">About Me</a>
-            <a href="research.html">Work</a>
+            <a href="research.html" aria-current="page">Work</a>
             <a href="music.html">Music</a>
             <a href="projects.html" hidden>Selected Projects</a>
           </nav>
@@ -50,10 +50,12 @@
                 <img src="assets/task1-generated-soprano.png" width="2779" height="777"
                   alt="Piano roll of the generated soprano melody, with time running from left to right." />
               </a>
-              <figcaption>Listen to the generated soprano</figcaption>
-              <audio controls preload="metadata" src="assets/Task1.wav" aria-label="Task 1: Generated soprano melody">
-                <a href="assets/Task1.wav">Download the soprano recording</a>
+              <figcaption>Listen to the soprano:</figcaption>
+              <audio controls preload="metadata" aria-label="Listen to the soprano">
+                <source src="assets/soprano.mp3" type="audio/mpeg" />
+                <source src="assets/Task1.wav" type="audio/wav" />
               </audio>
+              <a class="audio-download" href="assets/Task1.wav" download>Download soprano (WAV)</a>
             </figure>
             <figure>
               <a href="assets/task1-evaluation.png" aria-label="Open the melody evaluation at full size">
@@ -78,10 +80,12 @@
                 <img src="assets/task2-reference-vs-generated.png" width="2780" height="1377"
                   alt="Bach’s harmonization above and the model’s below. Both share the blue soprano line, but the model holds the lower voices for longer." />
               </a>
-              <figcaption>Listen to the model’s four-part harmonization</figcaption>
-              <audio controls preload="metadata" src="assets/Task2.wav" aria-label="Task 2: Four-part harmonization">
-                <a href="assets/Task2.wav">Download the four-part recording</a>
+              <figcaption>Listen to the harmonization:</figcaption>
+              <audio controls preload="metadata" aria-label="Listen to the harmonization">
+                <source src="assets/harmonization.mp3" type="audio/mpeg" />
+                <source src="assets/Task2.wav" type="audio/wav" />
               </audio>
+              <a class="audio-download" href="assets/Task2.wav" download>Download harmonization (WAV)</a>
             </figure>
             <figure>
               <a href="assets/task2-evaluation.png" aria-label="Open the harmonization evaluation at full size">
