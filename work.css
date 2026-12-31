@@ -90,8 +90,8 @@ body {
   font: inherit;
 }
 
-.work-detail section,
-.work-detail header > p {
+.work-detail:not(.bach-study) section,
+.work-detail:not(.bach-study) header > p {
   max-width: 74cqw;
 }
 
@@ -141,13 +141,27 @@ body {
   margin-top: 0.8em;
 }
 
-.bach-study section {
-  max-width: none;
+.bach-frame {
+  --page-gutter: 6vw;
+  --content-inset: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: var(--page-gutter);
 }
 
-.bach-study section p,
-.bach-study figcaption {
-  max-width: 74cqw;
+.bach-frame .record-sleeve {
+  width: 100%;
+  border-inline: 0;
+}
+
+.bach-frame .home-header,
+.work-detail.bach-study {
+  width: min(1064px, 100% - 2 * var(--content-inset));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.work-detail.bach-study {
+  container-type: inline-size;
 }
 
 .bach-study figure {
@@ -198,13 +212,8 @@ body {
     line-height: 1.5;
   }
 
-  .work-detail section,
-  .work-detail header > p {
-    max-width: 46ch;
-  }
-
-  .bach-study section p,
-  .bach-study figcaption {
+  .work-detail:not(.bach-study) section,
+  .work-detail:not(.bach-study) header > p {
     max-width: 46ch;
   }
 
@@ -237,5 +246,12 @@ body {
 
   .work-card h2 {
     font-size: clamp(24px, 7cqw, 36px);
+  }
+}
+
+@media (max-width: 680px) {
+  .bach-frame {
+    --page-gutter: 4vw;
+    --content-inset: 18px;
   }
 }
