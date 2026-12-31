@@ -61,6 +61,59 @@ body {
   height: auto;
 }
 
+.band-video {
+  min-width: 0;
+}
+
+.band-poster {
+  position: relative;
+  display: block;
+}
+
+.band-poster::before,
+.band-poster::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  content: "";
+  pointer-events: none;
+}
+
+.band-poster::before {
+  width: clamp(48px, 8cqw, 88px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 50%;
+  background: rgb(16 43 96 / 84%);
+}
+
+.band-poster::after {
+  border-block: clamp(9px, 1.45cqw, 16px) solid transparent;
+  border-left: clamp(15px, 2.4cqw, 26px) solid white;
+  transform: translate(-40%, -50%);
+}
+
+.band-poster:is(:hover, :focus-visible)::before {
+  background: var(--ink);
+}
+
+.band-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4809 / 3543;
+  min-height: 200px;
+  border: 0;
+  background: #071b36;
+}
+
+.band-video iframe + a {
+  display: block;
+  text-align: right;
+  font: 500 .75rem/1.8 "DM Mono", monospace;
+  text-decoration: underline;
+}
+
 .music-years {
   font-family: "DM Mono", ui-monospace, monospace;
   font-size: clamp(12px, 1.65cqw, 20px);

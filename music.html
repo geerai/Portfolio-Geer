@@ -12,7 +12,7 @@
     />
     <link rel="preload" href="assets/water.jpg" as="image" />
     <link rel="stylesheet" href="home.css?v=5" />
-    <link rel="stylesheet" href="music.css" />
+    <link rel="stylesheet" href="music.css?v=2" />
   </head>
   <body>
     <div class="ocean-frame">
@@ -37,7 +37,11 @@
           </header>
 
           <section>
-            <img src="assets/band.jpg" alt="Geer performing with her band" width="4809" height="3543" />
+            <div class="band-video">
+              <a class="band-poster" href="https://youtu.be/RJK6sFavivk" aria-label="Play the live band performance on YouTube">
+                <img src="assets/band.jpg" alt="Geer performing with her band" width="4809" height="3543" />
+              </a>
+            </div>
             <div>
               <h2>Live Band — Lead Vocalist</h2>
               <p>
@@ -69,5 +73,25 @@
         </main>
       </div>
     </div>
+    <script>
+      const poster = document.querySelector(".band-poster");
+      poster.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const player = document.createElement("iframe");
+        player.title = "Live band performance";
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        player.allowFullscreen = true;
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.src = "https://www.youtube-nocookie.com/embed/RJK6sFavivk?autoplay=1&playsinline=1";
+        const fallback = document.createElement("a");
+        fallback.href = poster.href;
+        fallback.textContent = "Watch on YouTube ↗";
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        poster.replaceWith(player, fallback);
+        player.focus();
+      });
+    </script>
   </body>
 </html>
